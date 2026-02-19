@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cinemundo JRF{% endblock %}</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+
+    <!-- Bootstrap Icons (opcional) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            padding-top: 60px;
+            background-color: #f8f9fa;
+        }
+        .footer {
+            margin-top: 50px;
+            padding: 20px 0;
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-film"></i> Cinemundo JRF
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Menú Películas -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Películas
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'peliculas_list' %}">Listado Completo</a></li>
+                            <li><a class="dropdown-item" href="{% url 'pelicula_unica' %}">Buscar por Datos Exactos</a></li>
+                            <li><a class="dropdown-item" href="{% url 'peliculas_contiene' %}">Buscar por Palabra</a></li>
+                            <li><a class="dropdown-item" href="{% url 'peliculas_termina' %}">Buscar por Final</a></li>
+                            <li><a class="dropdown-item" href="{% url 'peliculas_actualizar' %}">Actualización Masiva</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Menú Funciones -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'funciones_orden_mixto' %}">Funciones</a>
+                    </li>
+
+                    <!-- Menú Entradas -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Entradas
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'entradas_rango' %}">Rango de Entradas</a></li>
+                            <li><a class="dropdown-item" href="{% url 'entradas_list' %}">Todas las Entradas</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Menú Snacks -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Snacks
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'snacks_prefijo' %}">Buscar por Prefijo</a></li>
+                            <li><a class="dropdown-item" href="{% url 'snacks_actualizar_precios' %}">Actualizar Precios</a></li>
+                            <li><a class="dropdown-item" href="{% url 'snacks_list' %}">Listado Completo</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Admin -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin" target="_blank">
+                            <i class="bi bi-gear"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-0">
+                &copy; {% now "Y" %} Cinemundo JRF - Reforzamiento 03 Final - Jose Roman
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

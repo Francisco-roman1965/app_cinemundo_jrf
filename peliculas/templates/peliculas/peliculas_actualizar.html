@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Cinemundo - Actualización Masiva{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5">
+            <i class="bi bi-arrow-repeat"></i> {{ titulo }}
+        </h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-pencil-square"></i> Actualizar Clasificación por Prefijo de Género
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    Se actualizarán las películas con género que comienza con <strong>"{{ prefijo }}"</strong>
+                </p>
+
+                <form method="GET" action="{% url 'peliculas_actualizar' %}">
+                    <div class="mb-3">
+                        <label for="nueva_clasificacion" class="form-label">Nueva Clasificación:</label>
+                        <input type="text" class="form-control" id="nueva_clasificacion"
+                               name="nueva_clasificacion" value="{{ nueva_clasificacion }}"
+                               placeholder="Ej: PG-13, R, G" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="bi bi-arrow-repeat"></i> Actualizar Películas
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if mensaje %}
+<div class="row mt-4">
+    <div class="col">
+        <div class="alert {% if cantidad > 0 %}alert-success{% else %}alert-warning{% endif %}">
+            <i class="bi {% if cantidad > 0 %}bi-check-circle{% else %}bi-exclamation-triangle{% endif %}"></i>
+            {{ mensaje }}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if peliculas %}
+<div class="row mt-2">
+    <div class="col">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-film"></i> Películas Actualizadas
+                    <span class="badge bg-light text-dark ms-2">{{ peliculas|length }} películas</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Título</th>
+                                <th>Género</th>
+                                <th>Nueva Clasificación</th>
+                                <th>Duración</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pelicula in peliculas %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ pelicula.titulo }}</strong></td>
+                                <td>{{ pelicula.genero }}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ pelicula.clasificacion }}</span>
+                                </td>
+                                <td>{{ pelicula.duracion_min }} min</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Cinemundo - Buscar por Final del Título{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5">
+            <i class="bi bi-arrow-right-circle"></i> {{ titulo }}
+        </h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-filter-right"></i> Películas que terminan con...
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{% url 'peliculas_termina' %}">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control form-control-lg"
+                               name="texto" value="{{ texto_buscado }}"
+                               placeholder="Ej: II, Returns, Story" required>
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i> Buscar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if texto_buscado %}
+<div class="row mt-4">
+    <div class="col">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-film"></i> Películas que terminan en "{{ texto_buscado }}"
+                    <span class="badge bg-light text-dark ms-2">{{ peliculas|length }} encontradas</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if peliculas %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Título</th>
+                                <th>Género</th>
+                                <th>Clasificación</th>
+                                <th>Duración</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pelicula in peliculas %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ pelicula.titulo }}</strong></td>
+                                <td>{{ pelicula.genero }}</td>
+                                <td><span class="badge bg-warning">{{ pelicula.clasificacion }}</span></td>
+                                <td>{{ pelicula.duracion_min }} min</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    No se encontraron películas que terminen en "{{ texto_buscado }}"
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

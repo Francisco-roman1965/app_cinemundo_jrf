@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Cinemundo - Rango de Entradas{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5">
+            <i class="bi bi-ticket-perforated"></i> {{ titulo }}
+        </h1>
+        <p class="lead">Mostrando entradas desde la posición {{ inicio_rango }} hasta la {{ fin_rango }}</p>
+    </div>
+</div>
+
+<!-- Tarjeta de Información -->
+<div class="row mb-4">
+    <div class="col-md-6 mx-auto">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h5 class="card-title">Información de Slicing</h5>
+                <p class="card-text display-6">{{ entradas|length }} entradas mostradas</p>
+                <p class="card-text">de un total de {{ total_entradas }} entradas en la base de datos</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de Entradas -->
+<div class="row">
+    <div class="col">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-table"></i> Entradas (Índices 4 al 6)
+                </h5>
+                <span class="badge bg-light text-dark">Slicing: [4:7]</span>
+            </div>
+            <div class="card-body">
+                {% if not rango_valido %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>Atención:</strong> La base de datos tiene menos de 7 entradas.
+                    Solo se muestran las {{ total_entradas }} entradas disponibles.
+                </div>
+                {% endif %}
+
+                {% if entradas %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Código</th>
+                                <th>Película</th>
+                                <th>Asiento</th>
+                                <th>Estado</th>
+                                <th>Fecha Venta</th>
+                                <th>Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entrada in entradas %}
+                            <tr>
+                                <td>{{ forloop.counter|add:4 }}</td> <!-- +4 porque empezamos en índice 4 -->
+                                <td><strong>{{ entrada.codigo }}</strong></td>
+                                <td>
+                                    {{ entrada.funcion.pelicula.titulo }}
+                                    <br>
+                                    <small class="text-muted">{{ entrada.funcion.fecha_hora|date:"d/m/Y H:i" }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ entrada.asiento }}</span>
+                                </td>
+                                <td>
+                                    {% if entrada.vendido %}
+                                        <span class="badge bg-success">Vendida</span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">Disponible</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if entrada.fecha_venta %}
+                                        {{ entrada.fecha_venta|date:"d/m/Y H:i" }}
+                                    {% else %}
+                                        <span class="text-muted">---</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>S/ {{ entrada.precio_actual|floatformat:2 }}</strong>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    No hay entradas para mostrar en el rango solicitado.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Demostración del Slicing -->
+<div class="row mt-4">
+    <div class="col">
+        <div class="card bg-light">
+            <div class="card-header bg-secondary text-white">
+                <h6 class="card-title mb-0">
+                    <i class="bi bi-code-slash"></i> Explicación del Slicing
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Código en la vista:</h6>
+                        <pre class="bg-dark text-light p-3 rounded"><code># Obtener todas las entradas
+todas_entradas = Entrada.objects.all().order_by('id')
+
+# Aplicar slicing: índices 4 al 6 (posiciones 5, 6 y 7)
+entradas_rango = todas_entradas[4:7]</code></pre>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Resultado:</h6>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Índice 4
+                                <span class="badge bg-primary rounded-pill">Posición 5</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Índice 5
+                                <span class="badge bg-primary rounded-pill">Posición 6</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Índice 6
+                                <span class="badge bg-primary rounded-pill">Posición 7</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Botones de navegación -->
+<div class="row mt-4">
+    <div class="col">
+        <a href="{% url 'entradas_list' %}" class="btn btn-primary">
+            <i class="bi bi-list"></i> Ver todas las entradas
+        </a>
+        <a href="{% url 'entradas_rango' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-clockwise"></i> Recargar
+        </a>
+    </div>
+</div>
+{% endblock %}
